@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#0ea5e9',
+              dark: '#0284c7',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .dark .grid-bg {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0 group">
+        <span id="nav-initials" class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-sky-500 text-white font-mono text-sm font-semibold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">SV</span>
+        <span id="nav-brand" class="font-semibold tracking-tight text-slate-900 dark:text-white truncate max-w-[160px] sm:max-w-[220px]">Santiago Vega Tarra</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#proyectos" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Proyectos</a>
+        <a href="#habilidades" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Habilidades</a>
+        <a href="#sobre-mi" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Sobre mí</a>
+        <a href="#contacto" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#proyectos" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-sky-600">Proyectos</a>
+      <a href="#habilidades" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-sky-600">Habilidades</a>
+      <a href="#sobre-mi" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-sky-600">Sobre mí</a>
+      <a href="#contacto" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-sky-600">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="relative grid-bg border-b border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/10 border border-sky-200/80 dark:border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="hero-status">Cursando Auxiliar de Soporte y Mantenimiento en TI</span>
+            </div>
+
+            <div class="space-y-3">
+              <p class="font-mono text-sm text-sky-600 dark:text-sky-400">Hola, soy</p>
+              <h1 id="hero-name" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Santiago Vega Tarra
+              </h1>
+              <h2 id="hero-role" class="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300">
+                Futuro Auxiliar de Soporte y Mantenimiento en TI · Meta: Ingeniero de Sistemas
+              </h2>
+            </div>
+
+            <p id="hero-bio" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              Actualmente curso Auxiliar de soporte y mantenimiento en TI mientras desarrollo proyectos prácticos con la meta de convertirme en Ingeniero de Sistemas. Aquí reúno mis avances en soporte, tecnología y desarrollo.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#proyectos" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 hover:bg-slate-800 dark:hover:bg-sky-400 text-white font-medium text-sm shadow-sm transition-colors">
+                <i data-lucide="folder-code" class="w-4 h-4"></i>
+                <span>Ver proyectos</span>
+              </a>
+              <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sky-400 dark:hover:border-sky-500 text-slate-800 dark:text-slate-100 font-medium text-sm transition-colors">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>Contactar</span>
+              </a>
+              <a id="hero-github" href="#contacto" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub</span>
+              </a>
+              <a id="hero-linkedin" href="#contacto" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Terminal Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-xl">
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-800/80 border-b border-slate-700/70">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-400">perfil.json</span>
+              </div>
+              <pre id="terminal-json" class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap break-words text-sky-100"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Metrics -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div id="stat-projects" class="text-2xl font-bold text-slate-900 dark:text-white font-mono">0</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Proyectos listados</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div id="stat-skills" class="text-2xl font-bold text-slate-900 dark:text-white font-mono">0</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tecnologías base</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div id="stat-focus" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">Sistemas</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enfoque principal</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+          <div id="stat-location" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">Remoto / Local</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ubicación</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="proyectos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Portafolio</p>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Proyectos destacados</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Haz clic en cualquier tarjeta para ver los detalles del proyecto.</p>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="filter-tabs" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+      <!-- Project Grid -->
+      <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="projects-empty" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+        <i data-lucide="folder-open" class="w-10 h-10 mx-auto text-slate-400 mb-3"></i>
+        <p class="font-medium text-slate-700 dark:text-slate-200">No hay proyectos en esta categoría.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Prueba seleccionando otra categoría.</p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="habilidades" class="border-y border-slate-200/70 dark:border-slate-800/70 bg-white dark:bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Stack técnico</p>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Habilidades y herramientas</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Organizadas por área para mostrar tus fundamentos como futuro ingeniero de sistemas.</p>
+        </div>
+
+        <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- About & Academic Path -->
+    <section id="sobre-mi" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400">Sobre mí</p>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Mi camino hacia la Ingeniería de Sistemas</h2>
+          <p id="about-text" class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Estoy cursando Auxiliar de soporte y mantenimiento en TI para construir bases sólidas en hardware, software y atención técnica. Mi meta es ser Ingeniero de Sistemas, combinando el dominio técnico de los equipos con el desarrollo de soluciones digitales.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <div class="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-medium text-sm mb-1">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Pensamiento lógico</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Enfoque en algoritmos claros, modularidad y solución paso a paso.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-medium text-sm mb-1">
+                <i data-lucide="rocket" class="w-4 h-4"></i>
+                <span>Aprendizaje continuo</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Iterando cada proyecto con mejores prácticas y nuevas tecnologías.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+            <h3 class="font-semibold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-sky-500"></i>
+              <span>Formación y metas</span>
+            </h3>
+            <ol class="relative border-l border-slate-200 dark:border-slate-700 ml-2.5 space-y-6">
+              <li class="pl-6 relative">
+                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-900"></span>
+                <p class="font-mono text-xs text-sky-600 dark:text-sky-400">Actualidad</p>
+                <p id="edu-title" class="font-semibold text-slate-900 dark:text-white text-sm">Auxiliar de soporte y mantenimiento en TI</p>
+                <p id="edu-desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">En curso: soporte técnico, mantenimiento preventivo y correctivo, sistemas operativos y proyectos propios.</p>
+              </li>
+              <li class="pl-6 relative">
+                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-900"></span>
+                <p class="font-mono text-xs text-slate-500 dark:text-slate-400">Siguiente paso</p>
+                <p class="font-semibold text-slate-900 dark:text-white text-sm">Arquitectura de software y proyectos colaborativos</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Control de versiones con Git, pruebas y despliegue en la nube.</p>
+              </li>
+              <li class="pl-6 relative">
+                <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-900"></span>
+                <p class="font-mono text-xs text-slate-500 dark:text-slate-400">Objetivo</p>
+                <p class="font-semibold text-slate-900 dark:text-white text-sm">Ingeniero de Sistemas</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Construir sistemas escalables, seguros y de alto impacto.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="border-t border-slate-200/70 dark:border-slate-800/70 bg-white dark:bg-slate-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400">Contacto</p>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">¿Hablamos?</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Disponible para colaborar en proyectos, prácticas académicas o conversar sobre tecnología e ingeniería de sistemas.
+            </p>
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="mail" class="w-4 h-4 text-sky-500 shrink-0"></i>
+                  <span id="contact-email" class="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">tu.correo@ejemplo.com</span>
+                </div>
+                <button id="copy-email-btn" type="button" class="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline shrink-0">Copiar</button>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+                <i data-lucide="map-pin" class="w-4 h-4 text-sky-500 shrink-0"></i>
+                <span id="contact-location" class="text-sm font-medium text-slate-800 dark:text-slate-200">Barranquilla / Remoto</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nombre</label>
+                  <input id="c-name" type="text" required placeholder="Ej. María Gómez" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+                <div>
+                  <label for="c-email" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Correo</label>
+                  <input id="c-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                </div>
+              </div>
+              <div>
+                <label for="c-message" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Mensaje</label>
+                <textarea id="c-message" rows="4" required placeholder="Cuéntame sobre el proyecto o idea..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 resize-none"></textarea>
+              </div>
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 hover:bg-slate-800 dark:hover:bg-sky-400 text-white text-sm font-medium transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar mensaje</span>
+              </button>
+              <p class="text-[11px] text-slate-400">Vista previa local: el formulario valida y muestra confirmación en pantalla sin enviar correos reales.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-center text-xs text-slate-500 dark:text-slate-400">
+      <p>© <span id="footer-year"></span> <span id="footer-name">Santiago Vega Tarra</span> · Portafolio de TI e Ingeniería de Sistemas.</p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden fade-in max-h-[90vh] flex flex-col">
+      <div id="pm-banner" class="relative overflow-hidden h-28 p-5 flex items-end justify-between text-white">
+        <img id="pm-image" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover" />
+        <div id="pm-overlay" class="hidden absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-slate-950/20"></div>
+        <span id="pm-category" class="relative z-10 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-medium"></span>
+        <button id="pm-close" type="button" aria-label="Cerrar" class="relative z-10 p-1.5 rounded-lg bg-black/30 hover:bg-black/50 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <div>
+          <h3 id="pm-title" class="text-2xl font-bold text-slate-900 dark:text-white"></h3>
+          <p id="pm-status" class="text-xs font-mono text-sky-600 dark:text-sky-400 mt-1"></p>
+        </div>
+        <p id="pm-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tecnologías</p>
+          <div id="pm-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="pm-links" class="flex flex-wrap gap-3 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-500 text-white text-sm font-medium shadow-lg fade-in"></div>
+
+  <script>
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Santiago Vega Tarra',
+        role: 'Futuro Auxiliar de Soporte y Mantenimiento en TI · Meta: Ingeniero de Sistemas',
+        bio: 'Actualmente curso Auxiliar de soporte y mantenimiento en TI mientras desarrollo proyectos prácticos con la meta de convertirme en Ingeniero de Sistemas. Aquí reúno mis avances en soporte, tecnología y desarrollo.',
+        email: 'tu.correo@ejemplo.com',
+        location: 'Barranquilla / Remoto',
+        focus: 'Soporte TI & Sistemas',
+        github: '',
+        linkedin: '',
+      },
+      projects: [
+        {
+          id: 'p1',
+          title: 'Proyecto 1 · Pagina web dinamica',
+          category: 'Web',
+          status: 'Completado',
+          description: 'Es una pagina web enfocada en dinamicas para juegos, esta sirve para gamers o reunion de juegos entre amigos ayudando a tener un ambiente de diversion.',
+          tags: ['HTML'],
+          repo: '',
+          demo: 'https://santiago123-code.github.io/arena-random/#contacto',
+          image: 'foto1.png',
+          gradient: '',
+        },
+        {
+          id: 'p2',
+          title: 'Proyecto 2 · Base de Datos / Backend (Reemplazar)',
+          category: 'Backend',
+          status: 'En desarrollo',
+          description: 'Plantilla de ejemplo: ideal para un sistema CRUD, API REST o gestor de inventario/notas conectado a una base de datos.',
+          tags: ['Python', 'SQL', 'API REST'],
+          repo: '',
+          demo: '',
+          gradient: 'from-emerald-600 to-teal-700',
+        },
+        {
+          id: 'p3',
+          title: 'Proyecto 3 · Automatización o Script (Reemplazar)',
+          category: 'Scripts',
+          status: 'Prototipo',
+          description: 'Plantilla de ejemplo: agrega algún script, calculadora, juego en consola o herramienta que automatice una tarea cotidiana.',
+          tags: ['Python', 'Lógica', 'CLI'],
+          repo: '',
+          demo: '',
+          gradient: 'from-slate-700 to-sky-800',
+        },
+      ],
+      skills: [
+        { group: 'Soporte y Mantenimiento TI', icon: 'wrench', items: ['Diagnóstico de hardware', 'Mantenimiento preventivo', 'Sistemas operativos', 'Redes básicas'] },
+        { group: 'Programación', icon: 'code-2', items: ['Python', 'Lógica y algoritmos'] },
+        { group: 'Desarrollo Web', icon: 'layout', items: ['HTML5'] },
+        { group: 'Herramientas', icon: 'terminal', items: ['Git & GitHub', 'Linux / Terminal', 'VS Code', 'Resolución de problemas'] },
+      ],
+    };
+
+    const GRADIENTS = {
+      Web: 'from-sky-600 to-indigo-700',
+      Backend: 'from-emerald-600 to-teal-700',
+      Scripts: 'from-slate-700 to-sky-800',
+      Datos: 'from-violet-600 to-fuchsia-700',
+    };
+
+    const state = DEFAULT_STATE;
+    let activeCategory = 'Todos';
+
+    function getInitials(name) {
+      const parts = (name || 'IS').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'IS';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderProfile() {
+      const p = state.profile;
+      document.getElementById('nav-initials').textContent = getInitials(p.name);
+      document.getElementById('nav-brand').textContent = p.name;
+      document.getElementById('hero-name').textContent = p.name;
+      document.getElementById('hero-role').textContent = p.role;
+      document.getElementById('hero-bio').textContent = p.bio;
+      document.getElementById('contact-email').textContent = p.email || 'tu.correo@ejemplo.com';
+      document.getElementById('contact-location').textContent = p.location || 'Remoto';
+      document.getElementById('stat-location').textContent = p.location || 'Remoto';
+      document.getElementById('stat-focus').textContent = p.focus || 'Sistemas';
+      document.getElementById('footer-name').textContent = p.name;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      const gh = document.getElementById('hero-github');
+      if (p.github) {
+        gh.href = p.github;
+        gh.target = '_blank';
+        gh.rel = 'noopener noreferrer';
+      } else {
+        gh.href = '#contacto';
+        gh.removeAttribute('target');
+      }
+
+      const li = document.getElementById('hero-linkedin');
+      if (p.linkedin) {
+        li.href = p.linkedin;
+        li.target = '_blank';
+        li.rel = 'noopener noreferrer';
+      } else {
+        li.href = '#contacto';
+        li.removeAttribute('target');
+      }
+
+      const terminalObj = {
+        nombre: p.name,
+        cursando: 'Auxiliar de soporte y mantenimiento en TI',
+        meta: 'Ingeniero de Sistemas',
+        enfoque: p.focus || 'Soporte TI & Sistemas',
+        proyectos: state.projects.length,
+        disponible: true,
+      };
+      document.getElementById('terminal-json').textContent = JSON.stringify(terminalObj, null, 2);
+
+      document.getElementById('stat-projects').textContent = state.projects.length;
+      const totalSkills = state.skills.reduce((acc, g) => acc + g.items.length, 0);
+      document.getElementById('stat-skills').textContent = totalSkills;
+    }
+
+    function renderFilters() {
+      const categories = ['Todos', 'Web', 'Backend', 'Scripts', 'Datos'];
+      const container = document.getElementById('filter-tabs');
+      container.innerHTML = categories.map(cat => {
+        const count = cat === 'Todos'
+          ? state.projects.length
+          : state.projects.filter(pr => pr.category === cat).length;
+        const active = cat === activeCategory;
+        return `
+          <button type="button" data-cat="${escapeHtml(cat)}" class="filter-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+            active
+              ? 'bg-slate-900 dark:bg-sky-500 text-white border-transparent shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400'
+          }">
+            ${escapeHtml(cat)} <span class="opacity-70 font-mono text-[11px] ml-1">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const empty = document.getElementById('projects-empty');
+      const filtered = activeCategory === 'Todos'
+        ? state.projects
+        : state.projects.filter(p => p.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => {
+        const grad = p.gradient || GRADIENTS[p.category] || 'from-sky-600 to-indigo-700';
+        const bannerMedia = p.image
+          ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent"></div>`
+          : '';
+        const tagsHtml = (p.tags || []).slice(0, 4).map(t =>
+          `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-mono">${escapeHtml(t)}</span>`
+        ).join('');
+        return `
+          <article data-id="${escapeHtml(p.id)}" class="project-card group cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
+            <div class="relative overflow-hidden h-32 bg-gradient-to-br ${grad} p-4 flex items-end justify-between text-white">
+              ${bannerMedia}
+              <span class="relative z-10 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-medium">${escapeHtml(p.category)}</span>
+              <span class="relative z-10 text-[11px] font-mono opacity-90">${escapeHtml(p.status)}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <h3 class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-snug">${escapeHtml(p.title)}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">${escapeHtml(p.description)}</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-sky-600 dark:text-sky-400">
+                  <span>Ver detalles</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => openProjectModal(card.getAttribute('data-id')));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skills-grid');
+      container.innerHTML = state.skills.map(g => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 p-5 space-y-3">
+          <div class="flex items-center gap-2.5 text-slate-900 dark:text-white font-semibold text-sm">
+            <span class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <i data-lucide="${escapeHtml(g.icon)}" class="w-4 h-4"></i>
+            </span>
+            <span>${escapeHtml(g.group)}</span>
+          </div>
+          <ul class="space-y-2">
+            ${g.items.map(item => `
+              <li class="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500/70"></span>
+                <span>${escapeHtml(item)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProjectModal(id) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      const banner = document.getElementById('pm-banner');
+      const pmImg = document.getElementById('pm-image');
+      const pmOverlay = document.getElementById('pm-overlay');
+      const grad = p.gradient || GRADIENTS[p.category] || 'from-sky-600 to-indigo-700';
+      banner.className = `relative overflow-hidden ${p.image ? 'h-48' : 'h-28'} p-5 flex items-end justify-between text-white bg-gradient-to-br ${grad}`;
+      if (p.image) {
+        pmImg.src = p.image;
+        pmImg.alt = p.title;
+        pmImg.classList.remove('hidden');
+        pmOverlay.classList.remove('hidden');
+      } else {
+        pmImg.src = '';
+        pmImg.alt = '';
+        pmImg.classList.add('hidden');
+        pmOverlay.classList.add('hidden');
+      }
+      document.getElementById('pm-category').textContent = p.category;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-status').textContent = `Estado: ${p.status}`;
+      document.getElementById('pm-desc').textContent = p.description;
+      document.getElementById('pm-tags').innerHTML = (p.tags || []).map(t =>
+        `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono">${escapeHtml(t)}</span>`
+      ).join('');
+
+      const links = document.getElementById('pm-links');
+      links.innerHTML = '';
+      if (p.repo) {
+        links.innerHTML += `<a href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium hover:bg-slate-800"><i data-lucide="github" class="w-3.5 h-3.5"></i>Código</a>`;
+      }
+      if (p.demo) {
+        links.innerHTML += `<a href="${escapeHtml(p.demo)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-500 text-white text-xs font-medium hover:bg-sky-600"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>Ver demo</a>`;
+      }
+      if (!p.repo && !p.demo) {
+        links.innerHTML = `<span class="text-xs text-slate-400">Sin enlaces públicos por el momento.</span>`;
+      }
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Event bindings
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    document.getElementById('pm-close').addEventListener('click', () => closeModal('project-modal'));
+    // Close modals clicking backdrop
+    ['project-modal'].forEach(mid => {
+      document.getElementById(mid).addEventListener('click', e => {
+        if (e.target.id === mid) closeModal(mid);
+      });
+    });
+
+    // Copy email
+    document.getElementById('copy-email-btn').addEventListener('click', async () => {
+      const email = state.profile.email || 'tu.correo@ejemplo.com';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('Correo copiado al portapapeles.');
+    });
+
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('¡Mensaje validado! (Vista previa local)');
+    });
+
+    // Init
+    renderProfile();
+    renderFilters();
+    renderProjects();
+    renderSkills();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
